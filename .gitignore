@@ -1,0 +1,15 @@
+# 模型权重（基座，15G）
+models/
+
+# 合并模型产物（72G）
+LLaMA-Factory/output/
+
+# 训练产物（15G）
+LLaMA-Factory/saves/
+
+# LLaMA-Factory 框架自带的 git 仓库
+LLaMA-Factory/.git/
+
+# Python 缓存
+__pycache__/
+*.pyc
