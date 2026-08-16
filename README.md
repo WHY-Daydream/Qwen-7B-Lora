@@ -28,7 +28,7 @@
 | 训练方法 | LoRA（rank=16，全线性层）+ SFT |
 | 数据 | `daydream_identity`（身份问答）+ `daydream_identity_adv`（124 条对抗样本） |
 | 环境 | **CPU-only**（无 GPU），28G 内存，64 核 |
-| 最终产物 | `output/qwen2.5-7b-lora-merged-v5/`（15GB bf16，可直接部署） |
+| 最终产物 | `output/qwen2.5-7b-lora-merged-v5/`（15GB bf16，可直接部署）※未入库，按 §7.2 复现生成 |
 
 ---
 
@@ -287,11 +287,18 @@ epoch 提到 3，训练强度跨过阈值后，身份先验才被真正覆盖。
 
 ### 7.1 目录结构
 
+> ⚠️ **仓库包含范围说明**：本仓库（GitHub: `WHY-Daydream/Qwen-7B-Lora`）只包含
+> **代码、配置、数据与文档**。以下内容因体积过大（总计 100G+，且 GitHub 单文件限制 100MB）
+> **未包含在仓库中**，请按 §7.2 复现流程自行生成，或从原训练机获取：
+> - `models/Qwen/`（基座权重 15G，用 modelscope 下载）
+> - `LLaMA-Factory/saves/`（LoRA 适配器 15G，训练产生）
+> - `LLaMA-Factory/output/`（合并模型 72G，export 产生）
+
 ```
 /mnt/workspace/tuning/
 ├── README.md                        # 本文档
 ├── 微调训练全流程.md                # 最早的流程文档（v0-v3 阶段，部分描述已被 v4/v5 修正）
-├── models/Qwen/                     # 基座权重（7B）
+├── models/Qwen/                     # 基座权重（7B）※未入库，modelscope 下载
 └── LLaMA-Factory/
     ├── work/                        # 全部配置与脚本
     │   ├── qwen2.5-7b_lora_adv_sft.yaml     # [最终] v5 训练配置
@@ -305,12 +312,12 @@ epoch 提到 3，训练强度跨过阈值后，身份先验才被真正覆盖。
     │   ├── daydream_identity.json           # 身份问答（137 条）
     │   ├── daydream_identity_adv.json       # 对抗样本（124 条）
     │   └── identity.json / variables.yaml   # 模板与变量
-    ├── saves/qwen2.5-7b/lora/
+    ├── saves/qwen2.5-7b/lora/              # ※未入库，训练产生
     │   ├── sft/        # v3 适配器（273 步）
     │   ├── sft-v2/     # v4 适配器（309 步）
     │   ├── sft-v3/     # 中途停止（未完成，弃用）
     │   └── sft-adv/    # [最终] v5 适配器（681 步）
-    └── output/
+    └── output/                             # ※未入库，export 产生
         ├── qwen2.5-7b-lora-merged/       # v1 早期合并模型
         ├── qwen2.5-7b-lora-merged-v2/    # v2 早期合并模型
         ├── qwen2.5-7b-lora-merged-v3/    # v3 合并模型
